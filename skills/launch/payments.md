@@ -1,0 +1,44 @@
+# Payments through Firmkit
+
+The company's Stripe account lives inside Firmkit. You reach Stripe's own API with `stripeRead` (GET) and `stripeWrite` (POST or DELETE): the same paths and parameters as Stripe's docs (https://docs.stripe.com/api), mode "test" or "live". Never ask the founder for a Stripe key and never store one as a secret.
+
+## A payment link
+
+Amounts are in the currency's smallest unit (cents): 4900 is 49.00.
+
+1. Product: `stripeWrite` {mode: "test", method: "POST", path: "/v1/products", body: {name: "Founding member pre-order", description: "Ships in March"}}
+2. Price: {method: "POST", path: "/v1/prices", body: {product: "<prod id>", unit_amount: 4900, currency: "eur"}}. A subscription: add recurring: {interval: "month"}.
+3. Link: {method: "POST", path: "/v1/payment_links", body: {line_items: [{price: "<price id>", quantity: 1}]}}. Its url goes on the buy button. Add after_completion: {type: "redirect", redirect: {url: "https://<website>/thanks"}} for a thank-you page.
+
+Test card: 4242 4242 4242 4242, any future date, any CVC.
+
+## A checkout in a worker app
+
+Put "stripe": true in apps/<app>/openpolsia.json. The app gets env.STRIPE_KEY and env.STRIPE_API_HOST (test mode in the preview, live in the live app once payments are ready):
+
+```js
+const res = await fetch("https://" + env.STRIPE_API_HOST + "/v1/checkout/sessions", {
+  method: "POST",
+  headers: { Authorization: "Bearer " + env.STRIPE_KEY, "Content-Type": "application/x-www-form-urlencoded" },
+  body: new URLSearchParams({ mode: "payment", "line_items[0][price]": "<price id>", "line_items[0][quantity]": "1", success_url: "https://<website>/thanks", cancel_url: "https://<website>/" })
+});
+const session = await res.json();
+return Response.redirect(session.url, 303);
+```
+
+To get Stripe's events: {"stripe": {"webhook": "/stripe/webhook", "events": ["checkout.session.completed"]}} in openpolsia.json, and check each event's signature with env.STRIPE_WEBHOOK_SECRET (the stripe library from esm.sh: stripe.webhooks.constructEventAsync(body, request.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET, undefined, Stripe.createSubtleCryptoProvider())).
+
+Test: `testApp` on the buy path (a 303 to checkout.stripe.com is a working checkout), `stripeTestEvent` sends a test event to the preview's webhook, `stripeEvents` shows how events were delivered.
+
+## Live mode
+
+- Real payments need the founder's one-time verification with Stripe: `setupPayments`. `stripeStatus` shows whether live is ready and what Stripe still needs.
+- Your live reads (`stripeRead`) run at once. Every live `stripeWrite`, POST or DELETE (products, prices, payment links, refunds, coupons, anything that changes the live account) waits for the founder: the answer has a card id and a confirm link (one use, 15 minutes). Give the founder the link and say in one line what it does; they open it signed in to Firmkit, check the request and click Confirm, and it runs once. You can't approve it (`decideCard` approve only gives a fresh link). Don't send the request again: `pendingApprovals` shows it while it waits, `listCards` its result once confirmed. Never give something away without the founder's yes (discounts, coupons, promotion codes, trials, a free first period).
+- Live refunds: at most 3 a day per company and about €500 a day per currency. The founder can refund more in their Stripe dashboard. The founder gets an email for every live refund and dispute.
+- A live app's own key asks the founder's approval for refunds, cancelling, coupons, discounts, long trials and the like: the app gets a 403 "approval_required", and the founder approves that kind once for the app. You can't approve it yourself: `decideCard` approve and `stripeRule` allow only give a confirm link for the founder, who allows it in their browser. `stripeStatus` lists what is allowed and refused; `stripeRule` revoke takes a kind back at once.
+- Firmkit takes its platform fee from each payment by itself: never set an application fee. When a payment is refunded, the fee on the refunded part goes back by itself.
+- Not available: accounts, transfers, payouts, application fees, webhook endpoints (use openpolsia.json).
+
+## Did a payment come in?
+
+`stripeStatus`: recent payments read from Stripe now (also when no webhook event arrived), and the revenue. Or `stripeRead` /v1/checkout/sessions?status=complete&limit=10 (payment_link says which link).

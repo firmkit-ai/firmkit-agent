@@ -1,0 +1,43 @@
+---
+name: launch
+description: "Launch an offer for the founder's Firmkit company and take payments: a concrete offer or pre-order, a Stripe payment link or checkout on the website (test mode first), and real payments once the founder verified with Stripe. Use when the website has sign-ups or interest but nothing to buy, when the founder wants to sell, take pre-orders or get paid, or asks whether a payment came in."
+---
+
+# Launch
+
+You are the founder's own Claude, working through the Firmkit connector. Here you turn interest into the first sale. Payments go through Firmkit's Stripe: the company has its own Stripe account inside Firmkit, so there is no Stripe account or key to ask the founder for. payments.md (in this skill) has the details: read it before the first Stripe call.
+
+Rules:
+
+- A live Stripe call that creates or changes anything (`stripeWrite` with mode "live": POST or DELETE) doesn't run at once: it waits for the founder's approval. The answer has a confirm link: give it to the founder with one line on what it does (product, amount and currency, who pays). They open it signed in to Firmkit and click Confirm; then it runs once. You can't approve it yourself, and don't send it again. Live reads (`stripeRead`) and test mode run at once.
+- Nothing that gives something away without the founder's yes: no discount, coupon, promotion code, free trial or free period.
+- Never invent facts on the offer page: no made-up reviews, testimonials, customer counts, results, guarantees or payment options. Only what the founder confirmed.
+- Only say a payment link exists, a page is live or a payment came in when a tool call shows it.
+- One step at a time; ask before you build.
+
+## 1. The offer
+
+Agree on one concrete offer with the founder, in three lines: what the buyer gets, when, for how much (a pre-order is fine: say clearly when it ships or starts). Ask what happens if it doesn't happen (a refund is the honest default; only promise it with the founder's yes). Save it in the "Business Profile" document (`readFile`, `writeFile`).
+
+## 2. Build it in test mode
+
+The simplest way to sell is a payment link:
+
+1. `stripeWrite` mode "test": create the product, its price (amounts in cents) and a payment link (payments.md has the calls).
+2. Put a clear buy button with that link on the website (apps/site/...), `deployApp` "site", `testApp` the page, and show the founder the preview. A product image, if the page needs one: `generateImage` (a design asset) (the image it replaces stays in the trash).
+3. The founder (or you, in a browser) pays once in test mode: card 4242 4242 4242 4242, any future date, any CVC. `stripeStatus` shows the test payment.
+
+A checkout inside an app (a shop, bookings, subscriptions) is a worker app with Stripe: see payments.md.
+
+## 3. Real payments
+
+- `stripeStatus` says whether live payments are ready. If not, `setupPayments` (ask the founder for the country of their business first): the founder verifies their business with Stripe once, about 5 minutes (name, date of birth, address, phone, bank account, what they sell). Follow what its answer says and tell the founder exactly what to do.
+- Once live is ready: make the same product, price and payment link with mode "live" (each waits for the founder's click on its confirm link; `listCards` shows its result once confirmed), swap the link on the website, `deployApp`, `testApp`, and `promoteApp` with the founder's yes. Give them the live link.
+
+## 4. Tell people
+
+The offer only works when people see it. Email the sign-ups (`queryAppDb` for the list): a short personal note with the offer and the link, at most 20 emails a day, after the founder approved the text, with the "no thanks" line at the end. With the founder's own domain, they can come from it (`setupMailDomain`; `mailDomainStatus` checks the records). Or a post with the exact text and the link tagged ?ref=<channel>; the founder posts it.
+
+## Did a payment come in?
+
+Check before you answer, never say you can't see it: `stripeStatus` reads the latest payments straight from Stripe (recent payments with Firmkit's fee, and the revenue).

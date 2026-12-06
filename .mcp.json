@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "firmkit": {
+      "type": "http",
+      "url": "https://firmkit.cc/mcp"
+    }
+  }
+}
