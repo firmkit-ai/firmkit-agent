@@ -1,5 +1,3 @@
-![Firmkit](assets/logo-512.png)
-
 # Firmkit
 
 The company MCP. Your AI starts and runs a company with you: Firmkit hosts the website and apps, your own domain, the company's email, Stripe payments, analytics and Git repos.
