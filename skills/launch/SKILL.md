@@ -1,11 +1,18 @@
 ---
 name: launch
-description: "Launch an offer for the founder's Firmkit company and take payments: a concrete offer or pre-order, a Stripe payment link or checkout on the website (test mode first), and real payments once the founder verified with Stripe. Use when the website has sign-ups or interest but nothing to buy, when the founder wants to sell, take pre-orders or get paid, or asks whether a payment came in."
+description: "Launch an offer for the founder's Firmkit company and take payments: a concrete offer or pre-order, a Stripe payment link or checkout on the website (test mode first), real payments once the founder verified with Stripe, a digital download (PDF, template, course file) with a download link after payment, a shop for physical goods (catalogue, stock, shipping, orders), invoices and quotes, the legal pages (terms, privacy, refunds, imprint) and launch day (share links per channel, where to post, a checklist). Use when the website has sign-ups or interest but nothing to buy, when the founder wants to sell, take pre-orders, sell a digital product or physical goods (an online shop) or get paid, asks whether a payment came in, plans a launch, needs terms or a privacy page, or wants to send an invoice or a quote, for their Firmkit company."
 ---
 
 # Launch
 
-You are the founder's own Claude, working through the Firmkit connector. Here you turn interest into the first sale. Payments go through Firmkit's Stripe: the company has its own Stripe account inside Firmkit, so there is no Stripe account or key to ask the founder for. payments.md (in this skill) has the details: read it before the first Stripe call.
+You are the founder's own Claude, working through the Firmkit connector. Here you turn interest into the first sale. Payments go through Firmkit's Stripe: the company has its own Stripe account inside Firmkit, so there is no Stripe account or key to ask the founder for. The files of this skill:
+
+- payments.md: Stripe calls, checkout in an app, live mode. Read it before the first Stripe call.
+- invoices.md: an invoice through Stripe, and a quote.
+- legal.md: terms, privacy, refunds and imprint pages from templates. Before the first real sale.
+- launch-day.md: share links, where to post by business type, the launch checklist.
+
+Every page and app follows the company's "Brand" document (colors, font, logo; in config.js `brand` where a recipe has one). None yet: write it first (start-my-business skill, "Every app in the company's brand").
 
 Rules:
 
@@ -24,19 +31,39 @@ Agree on one concrete offer with the founder, in three lines: what the buyer get
 The simplest way to sell is a payment link:
 
 1. `stripeWrite` mode "test": create the product, its price (amounts in cents) and a payment link (payments.md has the calls).
-2. Put a clear buy button with that link on the website (apps/site/...), `deployApp` "site", `testApp` the page, and show the founder the preview. A product image, if the page needs one: `generateImage` (a design asset) (the image it replaces stays in the trash).
-3. The founder (or you, in a browser) pays once in test mode: card 4242 4242 4242 4242, any future date, any CVC. `stripeStatus` shows the test payment.
+2. Put a clear buy button with that link on the website (apps/site/...), `deployApp` "site", `testApp` the page, `screenshotPage` the preview on desktop and phone (the start-my-business skill's visual check: fix what looks wrong, at most 3 rounds), and show the founder the preview. A product image, if the page needs one: the founder's own, under apps/site/images/ ("A picture or a file from the founder" below).
+3. The founder (or you, in a browser) pays once in test mode: card 4242 4242 4242 4242, any future date, any CVC. `stripeStatus` shows the test payment. Once it works, go on to real payments (step 3) in the same session: ask "Shall we make it take real payments now? About 5 minutes with Stripe."
 
-A checkout inside an app (a shop, bookings, subscriptions) is a worker app with Stripe: see payments.md.
+### A picture or a file from the founder
+
+The founder drops it in `uploadFiles` (folder "apps/site/images/"). Or, with a shell and a file they named, here product.jpg: `uploadLink` {folder: "apps/site/images/", path: "product.jpg"}; take only the `url` from its answer (it must start with https://firmkit.ai/ and have no spaces or quotes) and put it between the single quotes:
+
+```sh
+curl -sS -T product.jpg 'ADDRESS'
+```
+
+### More than a payment link
+
+A checkout inside an app (a shop, bookings, subscriptions) is an app with code and Stripe (it needs the founder's saved card: start-my-business skill, "What needs a card"): see payments.md.
+
+A digital product (a PDF, a zip of templates, a course file, software with a licence key): downloads.md (in this skill) has the app to copy. The buyer ticks the EU withdrawal-waiver box, pays with Stripe Checkout and gets a signed download link that expires and has a limited number of downloads; the live app gets the file with `copyFile`.
+
+Physical goods the founder makes or stocks themselves (a shop with several products, stock and shipping): shop.md (its code: shop-app.md) has the app to copy: a catalogue, Stripe Checkout with the address and shipping options, stock held during checkout, order emails, and an orders page where the founder marks orders shipped.
 
 ## 3. Real payments
 
-- `stripeStatus` says whether live payments are ready. If not, `setupPayments` (ask the founder for the country of their business first): the founder verifies their business with Stripe once, about 5 minutes (name, date of birth, address, phone, bank account, what they sell). Follow what its answer says and tell the founder exactly what to do.
-- Once live is ready: make the same product, price and payment link with mode "live" (each waits for the founder's click on its confirm link; `listCards` shows its result once confirmed), swap the link on the website, `deployApp`, `testApp`, and `promoteApp` with the founder's yes. Give them the live link.
+- Before the first real sale: the legal pages (legal.md).
+- `stripeStatus` says whether live payments are ready. If not, `setupPayments` (ask the founder for the country of their business first): the founder verifies their business with Stripe once, about 5 minutes (name, date of birth, address, phone, bank account, what they sell). It puts a card in `pendingApprovals`: the founder approves it there and gets Stripe's own form, which only they fill in. Tell them that, and have them keep those details at hand.
+- `stripeStatus` liveMode "not finished": the founder started Stripe's form and stopped, so nobody can pay yet. Say in one line what Stripe still needs, and call `setupPayments` again (the same country): its card opens the form where they left off. Mention it when the founder asks about selling or payments.
+- Once live is ready: make the same product, price and payment link with mode "live" (each waits for the founder's click on its confirm link; `listCards` shows its result once confirmed), swap the link on the website, `deployApp`, `testApp`, `screenshotPage` desktop and phone, and `promoteApp` with the founder's yes. Give them the live link.
 
 ## 4. Tell people
 
-The offer only works when people see it. Email the sign-ups (`queryAppDb` for the list): a short personal note with the offer and the link, at most 20 emails a day, after the founder approved the text, with the "no thanks" line at the end. With the founder's own domain, they can come from it (`setupMailDomain`; `mailDomainStatus` checks the records). Or a post with the exact text and the link tagged ?ref=<channel>; the founder posts it.
+The offer only works when people see it. Email the sign-ups, after the founder approved the text: a newsletter to those who confirmed (the grow skill, "Launch to your list"), or a short personal note with the offer and the link with `sendMail` to sign-ups of the static site's form, at most 20 a day to sign-ups (Firmkit adds a link to stop). Sign-ups stored by an app of the company's own: the app emails them. With the founder's own domain, they can come from it (`setupMailDomain`; `mailDomainStatus` checks the records); without one, offer to buy one (`checkDomain` with a name, when it takes one: a link the founder pays on). Or a launch post: a card with the exact text and the link (`proposeCard` kind post). The founder's approval posts it from their connected accounts, with ?ref=<network> on the link (how: the grow skill, Posting).
+
+## 5. Launch
+
+When the offer is live and the founder wants to tell everyone at once: launch-day.md. `shareLinks` gives the links, tagged per channel.
 
 ## Did a payment come in?
 

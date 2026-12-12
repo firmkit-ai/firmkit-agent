@@ -1,6 +1,6 @@
 ---
 name: answer-email
-description: "Answer the customer emails of the founder's Firmkit company: list the ones waiting for a reply, read each, draft a short reply in the company's voice from the website and documents as a card, and let the founder approve, edit or reject it in pendingApprovals. Use when the founder asks to check or answer their email, and in a scheduled daily email run."
+description: "Answer the customer emails of the founder's Firmkit company: list the ones waiting for a reply, read each, draft a short reply in the company's voice from the website and documents as a card, and let the founder approve, edit or reject it in pendingApprovals. Use when the founder asks to check or answer the email of their Firmkit company, and in a scheduled daily email run."
 ---
 
 # Answer email
@@ -14,11 +14,12 @@ Rules:
 - Short, friendly, in the company's voice. Sign with the company's name.
 - Replies are drafts on cards (`draftReply`); the founder decides each one. Never approve, edit or reject a card without the founder's word for that card.
 - Only say an email was sent when a tool call shows it: `decideCard` approved it, or `listCards` shows the card approved.
-- At most 20 emails a day per company, all its email counted. Outreach to people who don't know the company yet: personal and relevant to that recipient, never a mass mailing; say who you are and why you write, and end with one line saying they can reply "no thanks" and won't be emailed again. Never email someone again who said no.
+- At most 20 emails a day per company (200 once the founder has paid), replies and `sendMail` together. `sendMail` is for people who wrote, signed up or bought; a first email to anyone else goes from the founder's own mailbox (the grow skill, Outreach). Never email someone again who said no.
+- An email with outreach "reply" answers a first email the company sent them earlier: read what the company wrote (`listMail`), and answer as a follow-up, not as a new contact. outreach "said_no": Firmkit read a plain "no"; read it anyway (it may hold more) and `markNoReply` when it does not. Anyone who asks not to be emailed again, in any words or language: `markNoReply` with saidNo true (no reply, never write to them again).
 
 ## Steps
 
-1. `listMail` with needsReply: true lists the customer emails waiting for a reply, oldest first.
+1. `listMail` with needsReply: true lists the customer emails waiting for a reply, oldest first. Each shows the address it was sent to (to_addr): the reply goes out from that address when it is on the company's own domain, so a mail to sales@ is answered from sales@.
 2. For each one, `readMail`, and look up what you need: the website's pages (apps/site/...) and the documents, by id from `whoami`.
 3. Decide:
    - It needs no answer (spam, a newsletter, a receipt, a notification): `markNoReply`.

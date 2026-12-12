@@ -2,7 +2,7 @@
   "mcpServers": {
     "firmkit": {
       "type": "http",
-      "url": "https://firmkit.cc/mcp"
+      "url": "https://firmkit.ai/mcp"
     }
   }
 }
