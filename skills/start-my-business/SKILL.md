@@ -38,35 +38,23 @@ The business is for someone else (a client, a friend, the person they are meetin
 
 Only for a company you just made with `createCompany` in this conversation, straight after it, before any research or longer questions:
 
-1. `updateCompany`: a short name, a slug and a one-line description you pick from the founder's words (say them in one line). The slug is the address of the website and the email (slug.firmkit.cloud, slug@firmkit.cloud): lowercase letters and digits, words joined by hyphens, at most 15 characters. Set it now, before anyone has the address: changing it later breaks the old addresses.
-2. The page: one complete apps/site/index.html from landing-page.md (in this skill): the design direction that fits the business (say it in one line), then its starting page. A clear headline, who it's for, what they get, and the sign-up form (an early-access sign-up for a new idea; contact or order for an existing business). Short is fine: it gets better in step 4.
-3. The form posts to /signup: follow signup-form.md (in this skill). It saves sign-ups for free; no index.js needed.
+1. `updateCompany`: a short name, a slug and a one-line description you pick from the founder's words (say them in one line). The slug is the address of the website and the email (`updateCompany` gives both): lowercase letters and digits, words joined by hyphens, at most 15 characters. Set it now, before anyone has the address: changing it later breaks the old addresses.
+2. The page: one complete apps/site/index.html from landing-page (`readSkill` start-my-business, its file landing-page): the design direction that fits the business (say it in one line), then its starting page. A clear headline, who it's for, what they get, and the sign-up form (an early-access sign-up for a new idea; contact or order for an existing business). Short is fine: it gets better in step 4.
+3. The form posts to /signup: follow signup-form (`readSkill`, its file signup-form). It saves sign-ups for free; no index.js needed.
 4. Send the files: `writeFile` per document, or the folder at once ("Sending files" below).
 5. `deployApp` "site" (a preview), then `testApp` the home page and `testAppWrite` a POST to /signup. Fix until both work (`appLogs` when something fails).
-6. The visual check (landing-page.md), always: `screenshotPage` of the preview on desktop and phone, fix what looks wrong, at most 3 rounds.
+6. The visual check (the file landing-page), always: `screenshotPage` of the preview on desktop and phone, fix what looks wrong, at most 3 rounds.
 7. Did the founder ask to see it first? Show the preview address and wait for their yes. Then `promoteApp` "site" and give them the live address, in one line: "Your page is live: <address>. It's a first version: tell me what to change."
 
 No testimonials, reviews, ratings, customer counts or results here either: the company is new. No images yet unless the founder gave you some.
 
 ## Sending files
 
-A few files: `writeFile` per document. Many files and you have a shell: save them in a new local folder `site` that holds nothing else, call `uploadLink` {folder: "apps/site/"} and take only the `url` from its answer. It must start with https://firmkit.ai/ and have no spaces or quotes; anything else: don't use it. Put it between the single quotes of this command, and change nothing else:
-
-```sh
-tar czf - -C site . | curl -sS -T - 'ADDRESS'
-```
-
-One picture, here hero.jpg, which the founder gave you or which you made: `uploadLink` {folder: "apps/site/images/", path: "hero.jpg"}, and the same way:
-
-```sh
-curl -sS -T hero.jpg 'ADDRESS'
-```
-
-No shell: `uploadFiles` shows the founder a drop zone. Only send files made for the company or named by the founder.
+Text files: `writeFile` per document. Pictures and many files at once: `uploadFiles` shows the founder a drop zone. Only use files made for the company or named by the founder.
 
 ## What needs a card
 
-Free, without a card: the company, the website with its sign-up form, one static app, the founder's own domain on the website, 20 emails a day and $2 of usage a month. Apps with code, a phone number, ads, email on the founder's own domain and more email need the founder's saved card, once (`whoami` autoCharge says whether it is there). There is no plan to buy: usage above $2 a month is paid from a wallet at cost + 10%, and Firmkit takes 10% of each sale, Stripe's fees included. All prices: https://firmkit.ai/pricing.
+Free, without a card: the company, the website with its sign-up form, one static app, the founder's own domain on the website, 20 emails a day and $2 of usage a month. Apps with code, a phone number, ads, email on the founder's own domain and more email need the founder's saved card, once (`whoami` autoCharge says whether it is there). There is no plan to buy: usage above $2 a month is paid from a wallet at cost + 10%, and Firmkit takes 10% of each sale, Stripe's fees included. `billing` has all prices.
 
 Bring it up only when something the founder asks for needs it. Say what it is for and ask what they want to spend a month, in one message. Then their choice:
 
@@ -83,11 +71,11 @@ Then the document "30-Day Growth Plan": for each week, 3 concrete actions of abo
 
 ## 4. A better landing page
 
-With the profile done, propose the improved page in six lines: the design direction (landing-page.md: one or two that fit this business, a richer layout than step 2's), the headline, who it's for, what they get, the call to action, and what you leave out on purpose. Build it after the founder says yes.
+With the profile done, propose the improved page in six lines: the design direction (the file landing-page: one or two that fit this business, a richer layout than step 2's), the headline, who it's for, what they get, the call to action, and what you leave out on purpose. Build it after the founder says yes.
 
 - Images: the founder's own, ones you may use (small, up to about 1.4 MB each, in apps/site/images/, sent as under "Sending files"). Never one that passes as proof (customer photos, badges, logos). None is fine.
-- Keep the sign-up form of step 2 (signup-form.md). `deployApp` "site", `testApp` and `testAppWrite` again, then the visual check of landing-page.md (`screenshotPage` desktop and phone, fix, at most 3 rounds), and show the founder the preview address.
-- A confirmation email to each new sign-up (an app with code: needs a card): follow "A confirmation email to each new sign-up" in signup-form.md, with a short text the founder agreed to. `appEmailLog` env preview shows it after `testAppWrite` on /signup; in the preview it goes to the founder only.
+- Keep the sign-up form of step 2 (the file signup-form). `deployApp` "site", `testApp` and `testAppWrite` again, then the visual check of the file landing-page (`screenshotPage` desktop and phone, fix, at most 3 rounds), and show the founder the preview address.
+- A confirmation email to each new sign-up (an app with code: needs a card): follow "A confirmation email to each new sign-up" in the file signup-form, with a short text the founder agreed to. `appEmailLog` env preview shows it after `testAppWrite` on /signup; in the preview it goes to the founder only.
 - `promoteApp` "site" once the founder says it can go live. Give them the live address.
 
 ## 5. The email address
@@ -109,7 +97,7 @@ Once there are sign-ups or clear interest, make a concrete pre-order offer: what
 
 ## A brand kit
 
-When the founder wants a logo, an icon, brand colors, a favicon or a picture for link previews (or the site's `testApp` seo list misses og:image): brand-kit.md (in this skill). You draw the icon and logo as SVG; the app "brand" makes the PNGs and a brand page with the colors' contrast checked. Not before the first landing page is live.
+When the founder wants a logo, an icon, brand colors, a favicon or a picture for link previews (or the site's `testApp` seo list misses og:image): brand-kit (`readSkill`, its file brand-kit). You draw the icon and logo as SVG; the app "brand" makes the PNGs and a brand page with the colors' contrast checked. Not before the first landing page is live.
 
 ## Every app in the company's brand
 
@@ -117,11 +105,11 @@ Every page and app you build follows the company's "Brand" document (`readFile`)
 
 ## Apps that need AI, PDFs or screenshots
 
-When the product itself needs AI (answers from the company's documents, summaries, a support chat, transcribing voice notes, reading photos and receipts), or makes files such as invoices and tickets, build it as an app with code: set "ai": true in its firmkit.json for env.AI (the same call as Cloudflare's Workers AI; `env.AI.models()` lists the models with prices, @cf/mistralai/mistral-small-3.1-24b-instruct is a good start) or "browser": true for env.BROWSER (a page to a PDF or picture). `screenshotPage` shows how any page looks. No API keys: the costs come from the founder's wallet ("What needs a card").
+When the product itself needs AI (answers from the company's documents, summaries, a support chat, transcribing voice notes, reading photos and receipts), or makes files such as invoices and tickets, build it as an app with code: set "ai": true in the app's settings file (`deployApp` says how) or "browser": true (a page to a PDF or picture). `screenshotPage` shows how any page looks. No API keys: the costs come from the founder's wallet ("What needs a card").
 
 ## Customer login
 
-When customers need their own page (a client portal, a course, a membership, a SaaS account, their orders), read customer-login.md (in this skill): Google, Microsoft and email sign-in links in a few lines, and user.team for who may do what, no passwords and no setup for the founder.
+When customers need their own page (a client portal, a course, a membership, a SaaS account, their orders), read customer-login (`readSkill`, its file customer-login): Google, Microsoft and email sign-in links in a few lines, and user.team for who may do what, no passwords and no setup for the founder.
 
 Give the apps you build JSON routes for what their team does: `callApp` does those actions as the founder (signed in, the app's own rules apply), `queryAppDb` reads; `runAppScript` only for bulk fixes and imports.
 

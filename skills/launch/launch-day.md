@@ -25,8 +25,8 @@ Pick 3 to 5 that fit; more is noise. Save the list with dates in the "Growth log
 
 **The week before**
 
-- The page says who it's for, what they get and the price; the buy or sign-up button works: `testApp`, `testAppWrite` on the form, a test payment (payments.md).
-- Legal pages live and linked in the footer (legal.md).
+- The page says who it's for, what they get and the price; the buy or sign-up button works: `testApp`, `testAppWrite` on the form, a test payment (the file payments).
+- Legal pages live and linked in the footer (the file legal).
 - Title, description and a share image (og:title, og:description, og:image) on the home page, so links show a card.
 - A thank-you page after sign-up or payment, with one next step (share it, reply to the email).
 - The posts: one per network, written for it (no copy-paste between networks), each from `shareLinks`. A launch email to the sign-ups: a newsletter to those who confirmed (grow skill, "Launch to your list"). `sendMail` reaches at most 20 sign-ups a day, so for a short list, the warmest first, starting a few days before.

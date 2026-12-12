@@ -5,7 +5,7 @@ The founder (here: the maker) starts a business for another person: a client, a 
 ## In the meeting
 
 1. `createCompany` (method "idea") with the other person's idea, in their words. The maker works for clients from a company of their own (an agency): also `parent` with that company's slug, so the new one shows under it on their dashboard (only they see that; `updateCompany` `parent` moves it later). Then step 2 of SKILL.md as usual: name, slug, description, the live page with its sign-up form.
-2. Give the live address on the spot (slug.firmkit.cloud): it works for anyone, no account needed. A change they ask for: `deployApp`, show the preview address, `promoteApp` after their yes.
+2. Give the live address on the spot (`updateCompany` gives it): it works for anyone, no account needed. A change they ask for: `deployApp`, show the preview address, `promoteApp` after their yes.
 3. No card, payments or domain now unless the maker asks: then in the other person's name (below).
 
 ## Not in the maker's name
@@ -29,7 +29,7 @@ When the maker says so: `members` action "invite" with role "owner" and the othe
 
 ## After the handover
 
-The new owner opens firmkit.ai, clicks Add to Claude, and asks their AI to switch to the company (`listCompanies`, `switchCompany`). A domain that came along: they add a card for its renewals on the domains page. Not set up yet, in their own name: live payments (`setupPayments`), their own domain (`setupDomain`, or `checkDomain` to buy one), their social accounts (`connectSocial`).
+The new owner adds Firmkit to Claude, and asks their AI to switch to the company (`listCompanies`, `switchCompany`). A domain that came along: they add a card for its renewals on the domains page. Not set up yet, in their own name: live payments (`setupPayments`), their own domain (`setupDomain`, or `checkDomain` to buy one), their social accounts (`connectSocial`).
 
 ## The message to send
 

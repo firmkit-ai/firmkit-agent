@@ -25,17 +25,17 @@ Rules:
 
 ## 2. Choose
 
-One or two small experiments, each with a concrete goal, for example "10 sign-ups from LinkedIn this week" or "home page sign-up rate from 2% to 4%". Favour what worked. Every link you hand out gets ?ref=<channel> (https://<website>/?ref=linkedin): `shareLinks` makes them, with the post filled in.
+One or two small experiments, each with a concrete goal, for example "10 sign-ups from LinkedIn this week" or "home page sign-up rate from 2% to 4%". Favour what worked. Every link you hand out gets ?ref=<channel>: `shareLinks` makes them, with the post filled in.
 
 With the founder in the chat: propose them in two lines each and ask which one.
 
 ## 3. Do
 
 - Yourself: small copy or page fixes (`writeFile`, `deployApp`, `testApp`, then `promoteApp`; tell the founder afterwards). Bigger changes (a redesign, a new offer or price, a new app) only after the founder's yes. Research with your own web search.
-- Images for a page or a post: the founder's own or ones you may use, which they drop in `uploadFiles` (folder "apps/site/images/"). With a shell and a file they named, here post.jpg: `uploadLink` {folder: "apps/site/images/", path: "post.jpg"}, take only the `url` from its answer (it must start with https://firmkit.ai/ and have no spaces or quotes) and put it between the single quotes of `curl -sS -T post.jpg 'ADDRESS'`. Give an image's URL for a post only after the next `deployApp` "site".
+- Images for a page or a post: the founder's own or ones you may use, which they drop in `uploadFiles` (folder "apps/site/images/"). Give an image's URL for a post only after the next `deployApp` "site".
 - With the founder: a post (see Posting), outreach emails (see Outreach), a price or offer change, anything big. Cards from the scheduled runs wait in `pendingApprovals`: point the founder there, and use `decideCard` only on their word for that card.
-- Launch to your list: once the sign-up form has a newsletter box and ~20 people confirmed, a launch email to them (list.md: the form, the postal address, test, the founder's approval).
-- Search: Firmkit makes robots.txt and sitemap.xml and tells Bing about changed pages on `promoteApp`. Your part is the pages: fix what `testApp`'s `seo` lists (a title under 60 characters, a meta description, og:title and og:image for link previews, one h1). A page per thing people search for ("bakery in Utrecht", "gluten-free bread") beats one long page; a worker's own routes go in firmkit.json `"sitemap": ["/menu"]`. Google takes weeks: measure search visitors (`getAnalytics` sources) after a month, not a week.
+- Launch to your list: once the sign-up form has a newsletter box and ~20 people confirmed, a launch email to them (`readSkill` grow, its file list: the form, the postal address, test, the founder's approval).
+- Search: Firmkit makes robots.txt and sitemap.xml and tells Bing about changed pages on `promoteApp`. Your part is the pages: fix what `testApp`'s `seo` lists (a title under 60 characters, a meta description, og:title and og:image for link previews, one h1). A page per thing people search for ("bakery in Utrecht", "gluten-free bread") beats one long page; `deployApp` says how an app with code adds its own routes. Google takes weeks: measure search visitors (`getAnalytics` sources) after a month, not a week.
 - Getting paid: the site needs something to buy. If it has nothing, propose a concrete pre-order offer (what the buyer gets, when, for how much); the launch skill builds the payment link or checkout.
 
 ## Apps for experiments
@@ -67,8 +67,8 @@ On day 14 after "Started:" and every 4 weeks after the last verdict, add a "Verd
 
 Cold email to find the first customers (B2B and services). Business contacts only, never consumers. The law differs per country: in some (Germany, Austria and others) even a business has to agree first. Before the first email, ask the founder to check the rules where they and the prospect are; never say it is allowed in general.
 
-- Find prospects with your own web search: businesses the offer fits, and a person there whose address the business publishes (name@theircompany.com on their site or profile; info@ for a small shop). No bought lists, no guessed or scraped addresses, no private addresses.
-- One personal email each: who you are, why you write to this business (something specific about it), one clear ask, and where you found their address ("I found your address on yourshop.com": GDPR Art. 14). Plain text, short, one recipient.
+- Find prospects with your own web search: businesses the offer fits, and a person there whose address the business publishes (on their site or profile). No bought lists, no guessed or scraped addresses, no private addresses.
+- One personal email each: who you are, why you write to this business (something specific about it), one clear ask, and where you found their address ("I found your address on your website": GDPR Art. 14). Plain text, short, one recipient.
 - Firmkit sends no cold email: `sendMail`, reply cards and the company's apps are for people who wrote, signed up or bought. These go from the founder's (or the salesperson's) own mailbox: they copy the text, or they ask you to use a mail connection of theirs, after their yes to each text. Never send it through an app's email instead.
 - Show the founder the drafts first. A few a day from one mailbox, never a blast. Keep the "Prospects" document (name, business, address, where you found it, from which mailbox, date, follow-ups, answer).
 - End each with one line on how to stop, e.g. "Reply no and I won't write again." Follow-ups: 2 or 3 within about 2 weeks (e.g. day 3, 7 and 14), in the same thread, each short and adding something new. Check the Prospects document first, and ask the founder who answered; stop when they answer or say no.

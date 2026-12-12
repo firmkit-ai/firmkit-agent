@@ -1,7 +1,7 @@
 {
   "name": "firmkit",
   "displayName": "Firmkit",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "The company MCP: your AI starts and runs a company with you. Firmkit hosts the website and apps, your own domain, company email, Stripe payments, analytics and Git repos. Includes the Firmkit MCP server (OAuth, sign in with Google, Microsoft or an email link) and six skills: start a business, launch and take payments, grow, answer email, weekly review, scheduled routines. The server's tools can send email, publish sites and posts, delete files and apps, buy domains and numbers within your limits, and change who has access.",
   "author": {
     "name": "Firmkit",
