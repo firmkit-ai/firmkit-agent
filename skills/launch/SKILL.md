@@ -46,9 +46,9 @@ curl -sS -T product.jpg 'ADDRESS'
 
 A checkout inside an app (a shop, bookings, subscriptions) is an app with code and Stripe (it needs the founder's saved card: start-my-business skill, "What needs a card"): see payments.md.
 
-A digital product (a PDF, a zip of templates, a course file, software with a licence key): downloads.md (in this skill) has the app to copy. The buyer ticks the EU withdrawal-waiver box, pays with Stripe Checkout and gets a signed download link that expires and has a limited number of downloads; the live app gets the file with `copyFile`.
+A digital product (a PDF, a zip of templates, a course file, software with a licence key): an app with code where the buyer ticks the EU withdrawal-waiver box, pays with Stripe Checkout and gets a signed download link that expires and has a limited number of downloads. The live app gets the file with `copyFile`. Check the payment on the server (a Stripe webhook or the session), never in the page.
 
-Physical goods the founder makes or stocks themselves (a shop with several products, stock and shipping): shop.md (its code: shop-app.md) has the app to copy: a catalogue, Stripe Checkout with the address and shipping options, stock held during checkout, order emails, and an orders page where the founder marks orders shipped.
+Physical goods the founder makes or stocks themselves (a shop with several products, stock and shipping): an app with code: a catalogue, Stripe Checkout with the address and shipping options, stock held during checkout, order emails, and an orders page, only for the founder, where they mark orders shipped.
 
 ## 3. Real payments
 

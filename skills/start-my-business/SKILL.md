@@ -113,17 +113,17 @@ When the founder wants a logo, an icon, brand colors, a favicon or a picture for
 
 ## Every app in the company's brand
 
-Every page and app you build follows the company's "Brand" document (`readFile`): its colors, font and logo, also on the sign-in page. A recipe with `brand` in its config.js takes them there, as the document gives them; your own apps use them as CSS variables (`--ink`, `--paper`, `--primary`, `--accent`, `--font`) and give the same `brand` to handleAuth. No "Brand" document yet: write it first (`writeFile` "Brand", the brand kit's step 5), from the company's own website (its real colors, font and logo address, as its pages and CSS use them) or what the founder gives you; with neither, ask the founder, or offer the brand kit. Never a look of your own for a company that has one.
+Every page and app you build follows the company's "Brand" document (`readFile`): its colors, font and logo, also on the sign-in page. Your apps use them as CSS variables (`--ink`, `--paper`, `--primary`, `--accent`, `--font`) and give the same `brand` to handleAuth. No "Brand" document yet: write it first (`writeFile` "Brand", the brand kit's step 5), from the company's own website (its real colors, font and logo address, as its pages and CSS use them) or what the founder gives you; with neither, ask the founder, or offer the brand kit. Never a look of your own for a company that has one.
 
 ## Apps that need AI, PDFs or screenshots
 
-When the product itself needs AI (answers from the company's documents, summaries, a support chat, transcribing voice notes, reading photos and receipts), read ai-in-apps.md (in this skill). When it makes files (invoices, quotes, tickets, certificates), or to see how any page looks, read screenshots-and-pdfs.md. No API keys: the costs come from the founder's wallet ("What needs a card").
+When the product itself needs AI (answers from the company's documents, summaries, a support chat, transcribing voice notes, reading photos and receipts), or makes files such as invoices and tickets, build it as an app with code: set "ai": true in its firmkit.json for env.AI (the same call as Cloudflare's Workers AI; `env.AI.models()` lists the models with prices, @cf/mistralai/mistral-small-3.1-24b-instruct is a good start) or "browser": true for env.BROWSER (a page to a PDF or picture). `screenshotPage` shows how any page looks. No API keys: the costs come from the founder's wallet ("What needs a card").
 
 ## Customer login
 
 When customers need their own page (a client portal, a course, a membership, a SaaS account, their orders), read customer-login.md (in this skill): Google, Microsoft and email sign-in links in a few lines, and user.team for who may do what, no passwords and no setup for the founder.
 
-Apps you build give you JSON routes for what their team does, listed in the recipe's "For Claude" section: `callApp` does those actions as the founder (signed in, the app's own rules apply), `queryAppDb` reads; `runAppScript` only for bulk fixes and imports.
+Give the apps you build JSON routes for what their team does: `callApp` does those actions as the founder (signed in, the app's own rules apply), `queryAppDb` reads; `runAppScript` only for bulk fixes and imports.
 
 ## Done
 

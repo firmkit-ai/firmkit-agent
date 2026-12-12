@@ -98,7 +98,7 @@ The plugin is text: skills and manifests. It has no hooks, no scripts, no binari
 
 **Scheduled tasks.** Only `setup-routines` makes them, after your yes, on your own Claude (or Cursor) account. Their full prompts are in the skill. By themselves these runs draft replies, make cards for you to decide, email the weekly update to you, fix small texts on your website (noted in the Growth log) and pause an ad that spends without clicks. They email no customers and make no payments. If you choose a routine that starts on an event, Firmkit sends Anthropic a short notice of that event; you paste the routine's token in Firmkit yourself, in your browser.
 
-**The apps you build.** The skills have code for apps that run on Firmkit's hosting, not on your computer. Depending on what you turn on, those apps use Stripe (payments), Resend (email), Cloudflare (hosting, AI models, the Turnstile check on forms), and Google or Microsoft (customer sign-in). Names such as `env.STRIPE_KEY` in that code are values the hosting gives the app. Nothing reads keys from your computer.
+**The apps you build.** Your AI writes code for apps that run on Firmkit's hosting, not on your computer. Depending on what you turn on, those apps use Stripe (payments), Resend (email), Cloudflare (hosting, AI models, the Turnstile check on forms), and Google or Microsoft (customer sign-in). Names such as `env.STRIPE_KEY` in that code are values the hosting gives the app. Nothing reads keys from your computer.
 
 **What waits for you.** The skills draft replies, posts and newsletters as cards or text first, and send them when you say yes. A live payment, refund or price runs only after you click its confirm link in your browser. Stripe's own form and your card details are always filled in by you.
 
