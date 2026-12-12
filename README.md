@@ -71,6 +71,18 @@ codex mcp login firmkit
 
 **Other clients**: any client that supports remote MCP servers with OAuth. Use the URL above.
 
+## What the tools can do
+
+The connector's tools act in your Firmkit account, on your companies. In plain words, they can:
+
+- **Send**: email to your customers and contacts, replies and newsletters. Email goes out at once when your AI calls the tool; the skills draft replies and newsletters first and ask you.
+- **Publish**: put a website or app live, post on the social accounts you connected, make a Git repo public. Your AI is told to ask you before it posts.
+- **Delete**: files, apps, repos, sign-ups and posts, or disconnect a domain. Deleted files stay in the trash for 7 days. Deleting a company or your account only works from a page you confirm yourself.
+- **Pay Firmkit**: buy a domain, a phone number, ads or more usage with your saved card or prepaid credit, within the limits you set. Ad campaigns wait for your click.
+- **Change your shop**: a live Stripe payment, refund or price runs only after you click Confirm in your browser.
+- **Change access**: invite or remove team members, hand over a company, connect or disconnect accounts, end other connections.
+- **Run code**: deploy your apps to Firmkit's hosting and run their scripts and scheduled jobs there. Nothing from the server runs on your computer.
+
 ## What the plugin runs, sends and fetches
 
 The plugin is text: skills and manifests. It has no hooks, no scripts, no binaries and no packages to install, and it changes no settings or permissions of your AI app.
@@ -88,7 +100,7 @@ The plugin is text: skills and manifests. It has no hooks, no scripts, no binari
 
 **The apps you build.** The skills have code for apps that run on Firmkit's hosting, not on your computer. Depending on what you turn on, those apps use Stripe (payments), Resend (email), Cloudflare (hosting, AI models, the Turnstile check on forms), and Google or Microsoft (customer sign-in). Names such as `env.STRIPE_KEY` in that code are values the hosting gives the app. Nothing reads keys from your computer.
 
-**What waits for you.** Replies to customers, posts and newsletters go out when you approve them. A live payment, refund or price runs only after you click its confirm link in your browser. Stripe's own form and your card details are always filled in by you.
+**What waits for you.** The skills draft replies, posts and newsletters as cards or text first, and send them when you say yes. A live payment, refund or price runs only after you click its confirm link in your browser. Stripe's own form and your card details are always filled in by you.
 
 How Firmkit stores and deletes your data: [privacy policy](https://firmkit.ai/privacy) and [security](https://firmkit.ai/security).
 

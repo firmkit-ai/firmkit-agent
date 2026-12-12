@@ -1,6 +1,6 @@
 {
   "name": "firmkit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "The company MCP: your AI starts and runs a company with you. Website and apps hosting, your own domain, company email, Stripe payments, analytics and Git repos. Bundles the Firmkit MCP server (OAuth, sign in with Google, Microsoft or an email link) and six skills.",
   "mcpServers": {
     "firmkit": {
