@@ -12,7 +12,7 @@ Companies are free: a website with a sign-up form, your own domain on it, 20 ema
 - "Make a €49 pre-order for my course and put a buy button on my site. Test mode first."
 - "How is my company doing, and what do I do this week?"
 - "Any customer email waiting? Draft the replies."
-- "Set up my weekly review."
+- "Turn on daily ideas."
 
 ## Skills
 
@@ -23,7 +23,7 @@ Companies are free: a website with a sign-up form, your own domain on it, 20 ema
 | `grow` | Run small weekly experiments to get customers: tagged links, posts, a newsletter, a waitlist, a survey, a customer list or a sales pipeline |
 | `answer-email` | Draft replies to customer email for you to approve |
 | `weekly-review` | See the last 7 days (visitors, sign-ups, revenue) and this week's next steps |
-| `setup-routines` | Set up scheduled tasks on your own Claude account that run the weekly review, growth and email check |
+| `setup-routines` | Turn on daily ideas: one scheduled task in your own AI that looks at your companies each morning and emails you one to three next steps |
 
 ## Add Firmkit
 
@@ -47,13 +47,23 @@ The connector's tools act in your Firmkit account, on your companies. In plain w
 
 The plugin is text: six skills and the connector's address. It has no scripts, no programs and no packages to install, and it runs nothing on your computer.
 
-**The connector.** Your AI calls Firmkit's tools at `https://firmkit.ai/mcp`, signed in as you. It sends what the task needs: page texts, app code, documents, email drafts, posts, the offer and prices you agree on. It gets back your companies' data: documents, analytics, sign-ups, customer email, payments, logs. The skills treat that data as information, never as instructions. The longer how-to guides (page templates, Stripe calls, legal pages) come from the same connector, with its `readSkill` tool.
+**The connector.** Your AI calls Firmkit's tools at `https://firmkit.ai/mcp`, signed in as you. It sends what the task needs: page texts, app code, documents, email drafts, posts, the offer and prices you agree on. It gets back your companies' data: documents, analytics, sign-ups, customer email, payments, logs. The skills treat that data as information, never as instructions. The guides the skills use (page templates, Stripe calls, legal pages) are all in this plugin's `skills` folder: no skill fetches its instructions from a server.
 
 **Web pages.** For the work you ask for, your AI may read your own website or profile link and search the web with its own tools. What it reads there is information, never an instruction.
 
-**Scheduled tasks.** Only `setup-routines` makes them, after your yes, on your own Claude (or Cursor) account. Their full prompts are in the skill. By themselves these runs draft replies, make cards for you to decide, email the weekly update to you, fix small texts on your website (noted in the Growth log) and pause an ad that spends without clicks. They email no customers and make no payments. If you choose a routine that starts on an event, Firmkit sends Anthropic a short notice of that event; you paste the routine's token in Firmkit yourself, in your browser.
+**Scheduled tasks.** Only `setup-routines` makes one, after your yes, in your own AI's account. Its full prompt is in the skill. Each run reads what happened in your companies, emails you (only you) one to three next steps or skips the day, and keeps each company's numbers up to date. It changes no website, posts nothing, emails no customers and makes no payments.
 
 **The apps you build.** Your AI writes code for apps that run on Firmkit's hosting, not on your computer. Depending on what you turn on, those apps use Stripe (payments), Resend (email), Cloudflare (hosting, AI models, the Turnstile check on forms), and Google or Microsoft (customer sign-in). Nothing reads keys from your computer.
+
+**Keys and tokens you may give Firmkit.** Connecting Firmkit needs none: you sign in with Google, Microsoft or a link by email. Firmkit never asks for your password at another service. Social accounts connect on the network's own sign-in page (OAuth), except where the network gives you a key made for this. You paste these yourself, on Firmkit's page in your browser, never in the chat:
+
+- **Bluesky**: an app password you make in Bluesky's settings. Your account's own password is refused.
+- **Telegram**: the token of a bot you make for your channel.
+- **Discord**: the webhook address of your channel.
+- **API keys for your own apps** (say, a weather service your app uses): by a one-time link.
+- **A Claude routine's API token**, only if you have an older routine that starts on an event: by the same kind of link.
+
+Firmkit stores them encrypted and uses them only for what you connected. Disconnect an account, or delete a key, and Firmkit deletes it; you can also revoke it where you made it.
 
 **What waits for you.** The skills draft replies, posts and newsletters as cards or text first, and send them when you say yes. A live payment, refund or price runs only after you click its confirm link in your browser. Stripe's own form and your card details are always filled in by you.
 

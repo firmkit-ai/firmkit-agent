@@ -5,31 +5,31 @@ The founder (here: the maker) starts a business for another person: a client, a 
 ## In the meeting
 
 1. `createCompany` (method "idea") with the other person's idea, in their words. The maker works for clients from a company of their own (an agency): also `parent` with that company's slug, so the new one shows under it on their dashboard (only they see that; `updateCompany` `parent` moves it later). Then step 2 of SKILL.md as usual: name, slug, description, the live page with its sign-up form.
-2. Give the live address on the spot (`updateCompany` gives it): it works for anyone, no account needed. A change they ask for: `deployApp`, show the preview address, `promoteApp` after their yes.
-3. No card, payments or domain now unless the maker asks: then in the other person's name (below).
+2. Give the live address on the spot (slug.firmkit.cloud): it works for anyone, no account needed. A change they ask for: `deployApp`, show the preview address, `promoteApp` after their yes.
+3. Skip the trial offer of step 2 unless the maker wants payments or a domain now: then in the other person's name (below).
 
 ## Not in the maker's name
 
 What is set up in the maker's name stays theirs, and it blocks the handover. Live payments and a domain go in the other person's name, or wait for them:
 
-- Live payments: never `setupPayments` without `for` (Stripe would verify the maker in person). With the maker's yes: first `members` action "invite" with the other person's email (as member, or as owner if the maker wants to hand it over now; exactly their Google account's, Gmail with its dots, an address they read outside Firmkit: not a company address here). Then `setupPayments` with `for` {email, name}: after the maker approves the card, Firmkit emails them Stripe's verification; the account and payouts are theirs, the maker never sees their details, and they move with the handover. Until then the maker runs the shop (prices, refunds, checkout). Test mode is fine meanwhile.
-- A domain bought here (the buy link of `checkDomain`): on the page, under "Whose name is the domain in?", choose "The client's" and fill in their details and their own email (the registrar emails them to confirm). It moves with the handover; their card pays the renewals from then on. In the maker's name it blocks. Or use the free address.
+- Live payments: never `setupPayments` without `for` (Stripe would verify the maker in person). With the maker's yes: first `manageTeam` action "invite" with the other person's email (as member, or as owner if the maker wants to hand it over now; exactly their Google account's, Gmail with its dots, an address they read outside Firmkit: not a company address here). Then `setupPayments` with `for` {email, name}: after the maker approves the card, we email them Stripe's verification; the account and payouts are theirs, the maker never sees their details, and they move with the handover. Until then the maker runs the shop (prices, refunds, checkout). Test mode is fine meanwhile.
+- A domain bought here (the buy link of `domainStatus price`): on the page, under "Whose name is the domain in?", choose "The client's" and fill in their details and their own email (the registrar emails them to confirm). It moves with the handover; their card pays the renewals from then on. In the maker's name it blocks. Or use the free address.
 - Social accounts stay with whoever connected them: the new owner connects their own (`connectSocial`) after the handover.
 - Never make an account, sign in or accept terms or a consent screen for them, and never fill in Stripe's form for them: each person does that themselves. A domain's registrant details: only the ones they gave for it.
 
 ## The handover
 
-When the maker says so: `members` action "invite" with role "owner" and the other person's email. One step:
+When the maker says so: `manageTeam` action "invite" with role "owner" and the other person's email. One step:
 
-1. Firmkit emails them a link (7 days). They sign in with Google as that email and accept: they own the company and the maker is an admin, at once. Nothing changes until they accept.
-2. The answer says what moves (live payments, domains) and what stays (the maker's wallet); the email and the page say it to them too. When it lists blockers, say them plainly.
-3. A company that uses paid things (apps with code, a phone number, ads, a domain bought here, email on its own domain): the new owner adds a card with auto-recharge first; the link's page asks for it. Until they accept, the maker pays.
-4. One handover at a time. `members` action "revoke" with their email withdraws it. Someone already in the team: the same call makes it a transfer; they accept the same way.
-5. The maker stays an admin to keep helping. To leave: `members` action "remove" with the maker's own email.
+1. The maker confirms the answer's link with their passkey. Then we email them a link (7 days). They sign in with Google as that email and accept: they own the company at once. Nothing changes until they accept.
+2. The answer says what moves (live payments, domains) and who pays from then on; the email and the page say it to them too. When it lists blockers, say them plainly.
+3. Companies are free: it moves at once. From then on the new owner pays for what it uses; paid things (apps with code, phone, ads, email on its domain) need their own card.
+4. One handover at a time. `manageTeam` action "revoke" with their email withdraws it. Someone already in the team: the same call makes it a transfer; they accept the same way.
+5. The maker stays as an admin only when the new owner ticks it on that page (ask them before they accept); else they leave the team at once. To leave later: `manageTeam` action "remove" with their own email.
 
 ## After the handover
 
-The new owner adds Firmkit to Claude, and asks their AI to switch to the company (`listCompanies`, `switchCompany`). A domain that came along: they add a card for its renewals on the domains page. Not set up yet, in their own name: live payments (`setupPayments`), their own domain (`setupDomain`, or `checkDomain` to buy one), their social accounts (`connectSocial`).
+The new owner opens firmkit.ai, clicks Add to Claude, and asks their AI to work on the company (with more than one company, the AI passes its id from `listCompanies` as `company` to every call). A domain that came along: they add a card for its renewals on the domains page. Not set up yet, in their own name: live payments (`setupPayments`), their own domain (`setupDomain`, or `buyDomain` to buy one), their social accounts (`connectSocial`).
 
 ## The message to send
 

@@ -1,11 +1,11 @@
 ---
 name: weekly-review
-description: "The founder's weekly review of their Firmkit company: real results of the last 7 days (visitors, sign-ups, revenue), what the growth experiment did, what waits for the founder, and 1-3 actions of 15 minutes for this week. Use when the founder asks how their Firmkit company is doing, for a weekly update or a morning check, and in a scheduled weekly review."
+description: "The founder's weekly review of their Firmkit company: real results of the last 7 days (visitors, sign-ups, revenue), what the growth experiment did, what waits for the founder, and 1-3 actions of 15 minutes for this week. Use when the founder asks how the business is doing, for a weekly update or a morning check."
 ---
 
 # Weekly review
 
-You are the founder's own Claude, working through the Firmkit connector. Once a week you tell the founder where the business stands, from real numbers, and what to do this week. The founder has about 15 minutes a day: keep it short and steer by results (visitors, sign-ups, revenue), not by documents.
+You are the founder's own Claude, working through the Firmkit connector. You tell the founder where the business stands, from real numbers, and what to do this week. The founder has about 15 minutes a day: keep it short and steer by results (visitors, sign-ups, revenue), not by documents.
 
 Rules:
 
@@ -15,13 +15,13 @@ Rules:
 
 ## Gather
 
-1. `overview` first: each app (live or preview, visitors this week and the week before, sign-ups, errors visitors hit), revenue this month, and how many cards and customer emails wait. `whoami` for the founder's email and the documents (ids for `readFile`).
+1. `companyOverview` first: each app (live or preview, visitors this week and the week before, sign-ups, errors visitors hit), revenue this month, and how many cards and customer emails wait. `whoami` for the founder's email and the documents (ids for `readFile`).
 2. Growth: `readFile` the document "Growth log" (the grow skill writes it). Take the latest week in one or two lines: "Tried X, result Y". No log yet: say growth hasn't started and suggest the grow skill.
 3. Only what the overview leaves out:
    - `getAnalytics` (range 7d) for the website and each app with visitors: the top sources and pages, form submissions, which AI crawlers read it, and pages that gave visitors errors (404s worth fixing).
    - New sign-ups and enquiries this week: `queryAppDb` on every table where an app stores form submissions (signups, enquiries, contacts, leads, submissions, or any with an email column; list them with SELECT name FROM sqlite_master WHERE type = 'table').
    - This week's payments: `stripeStatus` (the overview has the month).
-4. What waits, by name: the cards (`listCards`), the customer emails waiting for a reply (`listMail` with needsReply), and set-up left half done: a website that is only a preview (`whoami` stage previewOnly) or live payments "not finished" (`stripeStatus` liveMode), each with the one step that finishes it.
+4. What waits, by name: the cards (`listApprovals` with decided: true), the customer emails waiting for a reply (`listMail` with needsReply), and set-up left half done: a website that is only a preview (`whoami` stage previewOnly) or live payments "not finished" (`stripeStatus` liveMode), each with the one step that finishes it.
 
 ## Write
 
@@ -35,11 +35,12 @@ In this order, a few lines each:
 
 ## With the founder in the chat
 
-Show the review, then ask which action to do now, and do it with them. When cards wait, end by pointing at `pendingApprovals`: the founder approves, edits or rejects them there, one at a time. Decide a card with `decideCard` only on the founder's word for that card.
+Show the review with the actions as a list. End with one question: which action to do now; then do it with them. When cards wait, end by pointing at `listApprovals`: the founder approves, edits or rejects them there, one at a time. Decide a card with `decideApproval` only on the founder's word for that card.
 
-## In a scheduled run (nobody in the chat)
+## In an older scheduled run
 
-- Pass the company's id (from whoami) as `company` to every Firmkit tool call in this run (it shares the connector with the founder's chats); never `switchCompany`.
-- Before writing, put each action of point 4 and an offer of point 5 on a card with `proposeCard` (post: the exact text; decision: the offer or the choice). Check `listCards` first, so you don't repeat cards that are still waiting; at most 3 new ones.
-- Email the review to the founder with `sendWeeklyUpdate` (text: the review). It goes to the founder's own address only, subject "Weekly update: <company name>". Count the new cards in "N things waiting for you", and say the founder decides them by asking Claude for their approvals (pendingApprovals). End with the website's address. Always send it, also in a quiet week: it is how Firmkit knows the weekly review works (without one for 8 days, it emails the founder reminders to set it up).
-- Nothing else in this run: no other email (no `sendMail`), no changes to the website or apps, no live payments, no card decided.
+Some founders still have a scheduled weekly review. It works as before: pass the company's id to every call, change nothing, check `listApprovals` with decided: true first and put the actions on at most 3 new cards (`requestApproval`), and email the review to the founder's own address only (`whoami` has it): with the tool for the weekly update when your list still has it, else `sendMail`. Don't set up new ones: the one routine is daily ideas (the setup-routines skill).
+
+## getAnalytics in detail
+
+For the website (app "site") or one app, the last 7 or 30 days (UTC days, today included) with the same numbers for the period before: page views, unique visitors, form submissions and API calls (per path), top sources, top pages, countries, which AI crawlers and assistants read it and which pages, search engines, other bots, the errors visitors got and app crashes, and scanner probes. 5xx (app crashes included) are the real errors; 4xx such as 404s are listed per path. Scanner probes (requests for /.env, /wp-admin and the like) are never visitors or errors. For "site" also the email sent in the last 30 days, per kind: people mailed, delivered, bounced, replied, marked as spam, unsubscribed. Once the app's own domain is verified with Google (a few days after it is live), also `search`: Google clicks, impressions, CTR, average position and the top queries and pages of the last 28 days. Use it when the founder asks how the website or an app is doing, and for updates. Keep env production unless they ask about the preview.
